@@ -10,6 +10,7 @@ from python_alpaca_server.errors import NotImplementedError
 from python_alpaca_server.request import ActionRequest, CommandRequest, CommonRequest, PutConnectedRequest, SensorNameRequest, PutAveragePeriodRequest
 from python_alpaca_server.device import DeviceType
 
+# Make this configurable
 USB_PORT = '/dev/ttyUSB0'
 
 # Inherit from the base SafetyMonitor class, and implement the methods.
@@ -18,7 +19,7 @@ class SQMReader(ObservingConditions):
         super().__init__(unique_id)
         self._connected = False
         self._serial = None
-        self._port = USB_PORT  # Make this configurable
+        self._port = USB_PORT
         self._last_reading = None
         self._last_update_time = 0
         self._fake = False  #
@@ -163,10 +164,10 @@ class SQMReader(ObservingConditions):
             self._connected = False
 
     def get_description(self, req: CommonRequest) -> str:
-        return "My Description"
+        return "Unihedron SQM-LU monitor driver by Borowka Observatory"
 
     def get_driverinfo(self, req: CommonRequest) -> str:
-        return "My Driver Info"
+        return "Experimental driver for SQM-LU"
 
     def get_driverversion(self, req: CommonRequest) -> str:
         return "0.1.0"
